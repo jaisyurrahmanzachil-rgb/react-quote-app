@@ -1,0 +1,38 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@import "tailwindcss";
+
+/* --- particle keyframes --- */
+@keyframes floatSmall {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.particle {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: floatSmall 4s ease-in-out infinite;
+  /* subtle blur for depth */
+  filter: blur(0.2px);
+  user-select: none;
+}
+
+/* optional: slightly vary animation duration per particle */
+.particle:nth-child(2) { animation-duration: 3.6s; }
+.particle:nth-child(3) { animation-duration: 4.4s; }
+.particle:nth-child(4) { animation-duration: 5s; }
+.particle:nth-child(5) { animation-duration: 3.2s; }
+
